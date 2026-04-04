@@ -1,51 +1,69 @@
 import AnimatedSection from "./AnimatedSection";
+import { motion } from "framer-motion";
 import founderImg from "@/assets/founder.jpg";
 
 const FounderSection = () => (
-  <section id="about" className="py-24 bg-background">
-    <div className="container mx-auto px-6">
+  <section id="about" className="py-24 bg-muted/30 relative overflow-hidden">
+    <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-primary/5 blur-3xl" />
+    <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-secondary/5 blur-3xl" />
+
+    <div className="container mx-auto px-6 relative">
       <AnimatedSection className="text-center mb-16">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">Founder</h2>
-        <p className="text-muted-foreground font-body">Our holistic wellness story</p>
+        <p className="text-primary font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-2">Our Story</p>
+        <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
+          About <span className="text-gradient-warm">ĀnandBodh</span>
+        </h2>
       </AnimatedSection>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
         <AnimatedSection>
-          <div className="rounded-2xl overflow-hidden">
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            className="rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border-4 border-primary/20"
+          >
             <img
               src={founderImg}
-              alt="AnandBodh Founder"
+              alt="ĀnandBodh Founder"
               loading="lazy"
               className="w-full h-auto object-cover"
               width={640}
               height={800}
             />
-          </div>
+          </motion.div>
         </AnimatedSection>
 
         <AnimatedSection delay={0.2}>
-          <h3 className="font-display text-2xl font-bold text-foreground mb-2">AnandBodh</h3>
+          <h3 className="font-display text-2xl font-bold text-foreground mb-1">ĀnandBodh</h3>
+          <p className="text-primary font-heading font-semibold text-sm mb-4">The Happy Life</p>
           <div className="space-y-4 text-muted-foreground font-body text-sm leading-relaxed">
             <p>
-              AnandBodh is a holistic wellness brand dedicated to helping individuals reclaim their health
-              and reconnect with life through ancient healing practices combined with modern understanding.
+              ĀnandBodh is the <strong className="text-foreground">first integrated ecosystem on health solutions & wellbeing</strong>.
+              We use evidence-based tools to help individuals reverse lifestyle disorders and reclaim vibrant health.
             </p>
             <p>
-              Our foundation is rooted in the belief that true wellness encompasses mind, body, and spirit.
-              We bring together traditional Ayurvedic wisdom, therapeutic yoga, mindfulness practices, and
-              personalized wellness consultations.
+              Our foundation brings together <strong className="text-foreground">Ayurveda, therapeutic yoga, naturopathy, 
+              nutrition science</strong>, and mindfulness—all backed by modern research and delivered through expert coaching.
             </p>
             <p>
-              Our vision is to create a world where wellness is accessible to all—building a community
-              of mindful, healthy, and connected individuals committed to personal transformation.
+              From <strong className="text-foreground">heart health to gut healing</strong>, from 
+              <strong className="text-foreground"> stress management to anti-aging</strong>—we address the root cause,
+              not just the symptoms. Our mission: increase your healthspan with your lifespan.
             </p>
           </div>
-          <a
-            href="#contact"
-            className="inline-block mt-6 px-6 py-3 rounded-full border border-foreground text-foreground text-sm font-medium hover:bg-foreground hover:text-background transition-colors"
-          >
-            Found Now
-          </a>
+          <div className="flex gap-3 mt-6">
+            <a
+              href="#contact"
+              className="px-6 py-3 rounded-full gradient-warm text-white text-sm font-heading font-semibold hover:shadow-lg hover:shadow-primary/30 transition-all"
+            >
+              Join Community
+            </a>
+            <a
+              href="#services"
+              className="px-6 py-3 rounded-full border-2 border-primary text-primary text-sm font-heading font-semibold hover:bg-primary hover:text-white transition-all"
+            >
+              Our Services
+            </a>
+          </div>
         </AnimatedSection>
       </div>
     </div>
