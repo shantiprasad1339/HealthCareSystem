@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,71 +6,77 @@
 
 @layer base {
   :root {
-    --background: 40 33% 96%;
-    --foreground: 30 10% 15%;
+    --background: 0 0% 100%;
+    --foreground: 220 20% 14%;
 
-    --card: 40 30% 94%;
-    --card-foreground: 30 10% 15%;
+    --card: 0 0% 98%;
+    --card-foreground: 220 20% 14%;
 
-    --popover: 40 33% 96%;
-    --popover-foreground: 30 10% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 14%;
 
-    --primary: 82 25% 32%;
-    --primary-foreground: 40 33% 96%;
+    --primary: 28 95% 52%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 35 30% 88%;
-    --secondary-foreground: 30 10% 15%;
+    --secondary: 270 60% 50%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 35 20% 90%;
-    --muted-foreground: 30 8% 45%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 45%;
 
-    --accent: 35 40% 80%;
-    --accent-foreground: 30 10% 15%;
+    --accent: 174 60% 42%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 35 20% 85%;
-    --input: 35 20% 85%;
-    --ring: 82 25% 32%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 28 95% 52%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-primary: 28 95% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 28 95% 52%;
 
     --font-display: 'Playfair Display', serif;
     --font-body: 'Lato', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
 
     --nav-height: 4.5rem;
+
+    --gradient-warm: linear-gradient(135deg, hsl(28 95% 52%), hsl(340 80% 55%));
+    --gradient-cool: linear-gradient(135deg, hsl(270 60% 50%), hsl(200 80% 50%));
+    --gradient-nature: linear-gradient(135deg, hsl(174 60% 42%), hsl(140 50% 45%));
+    --gradient-sunset: linear-gradient(135deg, hsl(28 95% 52%), hsl(270 60% 50%));
   }
 
   .dark {
-    --background: 30 10% 10%;
-    --foreground: 40 33% 96%;
-    --card: 30 10% 14%;
-    --card-foreground: 40 33% 96%;
-    --popover: 30 10% 10%;
-    --popover-foreground: 40 33% 96%;
-    --primary: 82 25% 45%;
-    --primary-foreground: 30 10% 10%;
-    --secondary: 30 15% 20%;
-    --secondary-foreground: 40 33% 96%;
-    --muted: 30 10% 18%;
-    --muted-foreground: 35 15% 60%;
-    --accent: 35 30% 25%;
-    --accent-foreground: 40 33% 96%;
+    --background: 220 20% 8%;
+    --foreground: 0 0% 95%;
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 220 20% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 28 95% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 60% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 174 60% 45%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 30 10% 22%;
-    --input: 30 10% 22%;
-    --ring: 82 25% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 28 95% 55%;
   }
 }
 
@@ -95,6 +101,33 @@
   }
   .font-body {
     font-family: var(--font-body);
+  }
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+  .gradient-cool {
+    background: var(--gradient-cool);
+  }
+  .gradient-nature {
+    background: var(--gradient-nature);
+  }
+  .gradient-sunset {
+    background: var(--gradient-sunset);
+  }
+  .text-gradient-warm {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-sunset {
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }
 
