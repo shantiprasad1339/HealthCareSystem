@@ -10,15 +10,20 @@ const FounderSection = () => (
     <div className="container mx-auto px-6 relative">
       <AnimatedSection className="text-center mb-16">
         <p className="text-primary font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-2">Our Story</p>
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
+        <motion.h2
+          className="font-display text-3xl md:text-4xl font-bold text-foreground"
+          whileHover={{ scale: 1.03 }}
+          transition={{ type: "spring", stiffness: 300 }}
+        >
           About <span className="text-gradient-warm">ĀnandBodh</span>
-        </h2>
+        </motion.h2>
       </AnimatedSection>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
         <AnimatedSection>
           <motion.div
-            whileHover={{ scale: 1.02 }}
+            whileHover={{ scale: 1.02, rotate: 1 }}
+            transition={{ type: "spring", stiffness: 200 }}
             className="rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border-4 border-primary/20"
           >
             <img
@@ -33,7 +38,12 @@ const FounderSection = () => (
         </AnimatedSection>
 
         <AnimatedSection delay={0.2}>
-          <h3 className="font-display text-2xl font-bold text-foreground mb-1">ĀnandBodh</h3>
+          <motion.h3
+            className="font-display text-2xl font-bold text-foreground mb-1 cursor-pointer transition-colors hover:text-primary"
+            whileHover={{ x: 5 }}
+          >
+            ĀnandBodh
+          </motion.h3>
           <p className="text-primary font-heading font-semibold text-sm mb-4">The Happy Life</p>
           <div className="space-y-4 text-muted-foreground font-body text-sm leading-relaxed">
             <p>
@@ -51,18 +61,22 @@ const FounderSection = () => (
             </p>
           </div>
           <div className="flex gap-3 mt-6">
-            <a
+            <motion.a
               href="#contact"
-              className="px-6 py-3 rounded-full gradient-warm text-white text-sm font-heading font-semibold hover:shadow-lg hover:shadow-primary/30 transition-all"
+              whileHover={{ scale: 1.08, boxShadow: "0 0 25px hsl(28 95% 52% / 0.4)" }}
+              whileTap={{ scale: 0.95 }}
+              className="px-6 py-3 rounded-full gradient-warm text-white text-sm font-heading font-semibold transition-all"
             >
               Join Community
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="#services"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.95 }}
               className="px-6 py-3 rounded-full border-2 border-primary text-primary text-sm font-heading font-semibold hover:bg-primary hover:text-white transition-all"
             >
               Our Services
-            </a>
+            </motion.a>
           </div>
         </AnimatedSection>
       </div>

@@ -6,26 +6,10 @@ import sleepImg from "@/assets/sleep.jpg";
 import stressImg from "@/assets/stress-relief.jpg";
 
 const articles = [
-  {
-    title: "Heartbeats of Life: Wellness Lessons from the ECG",
-    categories: ["Heart Health", "Wellness", "Healing"],
-    img: heartImg,
-  },
-  {
-    title: "NutriScience Insights: Where Food Meets Health",
-    categories: ["Nutrition", "Gut Health", "Wellness"],
-    img: nutritionImg,
-  },
-  {
-    title: "From Plate to Pillow: The Hidden Path of Sleep",
-    categories: ["Sleep", "Nutrition", "Stress"],
-    img: sleepImg,
-  },
-  {
-    title: "The Science of Stress: How Chronic Stress Alters Brain and Body",
-    categories: ["Stress", "Cellular Health"],
-    img: stressImg,
-  },
+  { title: "Heartbeats of Life: Wellness Lessons from the ECG", categories: ["Heart Health", "Wellness", "Healing"], img: heartImg },
+  { title: "NutriScience Insights: Where Food Meets Health", categories: ["Nutrition", "Gut Health", "Wellness"], img: nutritionImg },
+  { title: "From Plate to Pillow: The Hidden Path of Sleep", categories: ["Sleep", "Nutrition", "Stress"], img: sleepImg },
+  { title: "The Science of Stress: How Chronic Stress Alters Brain and Body", categories: ["Stress", "Cellular Health"], img: stressImg },
 ];
 
 const catColors: Record<string, string> = {
@@ -44,9 +28,13 @@ const BlogSection = () => (
     <div className="container mx-auto px-6">
       <AnimatedSection className="text-center mb-16">
         <p className="text-primary font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-2">Latest Insights</p>
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
+        <motion.h2
+          className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4"
+          whileHover={{ scale: 1.03 }}
+          transition={{ type: "spring", stiffness: 300 }}
+        >
           Health & Wellness <span className="text-gradient-warm">Blog</span>
-        </h2>
+        </motion.h2>
         <p className="text-muted-foreground font-body max-w-2xl mx-auto">
           Evidence-based articles on healing, nutrition, mindfulness, and reversing lifestyle disorders.
         </p>
@@ -75,9 +63,12 @@ const BlogSection = () => (
                     </span>
                   ))}
                 </div>
-                <h3 className="font-display text-sm font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
+                <motion.h3
+                  className="font-display text-sm font-bold text-foreground leading-snug group-hover:text-primary transition-colors"
+                  whileHover={{ x: 3 }}
+                >
                   {a.title}
-                </h3>
+                </motion.h3>
               </div>
             </motion.div>
           </AnimatedSection>
