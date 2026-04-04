@@ -11,13 +11,16 @@ const stats = [
 
 const Counter = ({ target, suffix }: { target: number; suffix: string }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: false, margin: "-50px" });
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView) {
+      setCount(0);
+      return;
+    }
     let start = 0;
-    const duration = 2000;
+    const duration = 4000;
     const step = target / (duration / 16);
     const timer = setInterval(() => {
       start += step;
@@ -48,8 +51,17 @@ const StatsSection = () => (
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
         {stats.map((s, i) => (
           <AnimatedSection key={s.label} delay={i * 0.1} className="text-center">
-            <motion.div whileHover={{ scale: 1.05 }} className="p-6">
-              <div className="text-3xl mb-2">{s.icon}</div>
+            <motion.div
+              whileHover={{ scale: 1.1, rotate: [0, -2, 2, 0] }}
+              transition={{ type: "spring", stiffness: 300 }}
+              className="p-6 cursor-pointer"
+            >
+              <motion.div
+                className="text-3xl mb-2"
+                whileHover={{ scale: 1.3 }}
+              >
+                {s.icon}
+              </motion.div>
               <Counter target={s.value} suffix={s.suffix} />
               <p className="text-muted-foreground font-body text-sm mt-2">{s.label}</p>
             </motion.div>

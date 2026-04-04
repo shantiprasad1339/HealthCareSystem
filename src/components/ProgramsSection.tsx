@@ -29,9 +29,13 @@ const ProgramsSection = () => (
     <div className="container mx-auto px-6 relative">
       <AnimatedSection className="text-center mb-16">
         <p className="text-primary font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-2">Programs & Workshops</p>
-        <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
+        <motion.h2
+          className="font-display text-3xl md:text-5xl font-bold mb-4"
+          whileHover={{ scale: 1.03 }}
+          transition={{ type: "spring", stiffness: 300 }}
+        >
           Transform Your <span className="text-gradient-warm">Life</span>
-        </h2>
+        </motion.h2>
         <p className="text-white/60 font-body max-w-2xl mx-auto">
           Join our evidence-based wellness programs designed to reverse lifestyle disorders and build lasting health.
         </p>
@@ -58,11 +62,19 @@ const ProgramsSection = () => (
                 </span>
               </div>
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="font-display text-xl font-bold text-white mb-1">{p.title}</h3>
+                <motion.h3
+                  className="font-display text-xl font-bold text-white mb-1 transition-colors group-hover:text-primary"
+                  whileHover={{ x: 5 }}
+                >
+                  {p.title}
+                </motion.h3>
                 <p className="text-sm text-white/70 font-body">{p.desc}</p>
-                <span className="inline-block mt-3 text-xs font-heading font-semibold text-primary hover:text-white transition-colors">
+                <motion.span
+                  whileHover={{ x: 5 }}
+                  className="inline-block mt-3 text-xs font-heading font-semibold text-primary hover:text-white transition-colors cursor-pointer"
+                >
                   Learn More →
-                </span>
+                </motion.span>
               </div>
             </motion.div>
           </AnimatedSection>

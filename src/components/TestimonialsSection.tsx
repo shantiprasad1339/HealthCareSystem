@@ -28,9 +28,13 @@ const TestimonialsSection = () => {
       <div className="container mx-auto px-6 relative">
         <AnimatedSection className="text-center mb-16">
           <p className="text-primary font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-2">Success Stories</p>
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
+          <motion.h2
+            className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4"
+            whileHover={{ scale: 1.03 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
             What Our <span className="text-gradient-warm">Community</span> Says
-          </h2>
+          </motion.h2>
         </AnimatedSection>
 
         <div className="max-w-5xl mx-auto">
@@ -46,8 +50,9 @@ const TestimonialsSection = () => {
               {testimonials[page].map((t) => (
                 <motion.div
                   key={t.name}
-                  whileHover={{ y: -5 }}
-                  className="bg-card rounded-2xl p-6 shadow-sm border border-border hover:shadow-lg hover:shadow-primary/10 transition-all"
+                  whileHover={{ y: -8, boxShadow: "0 20px 40px -12px hsl(28 95% 52% / 0.15)" }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                  className="bg-card rounded-2xl p-6 shadow-sm border border-border transition-all cursor-pointer"
                 >
                   <div className="flex gap-1 mb-3">
                     {Array.from({ length: t.rating }).map((_, i) => (
@@ -60,7 +65,12 @@ const TestimonialsSection = () => {
                       {t.name.charAt(0)}
                     </div>
                     <div>
-                      <p className="font-heading text-sm font-semibold text-foreground">{t.name}</p>
+                      <motion.p
+                        className="font-heading text-sm font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
+                        whileHover={{ x: 3 }}
+                      >
+                        {t.name}
+                      </motion.p>
                       <p className="text-xs text-primary font-medium">{t.role}</p>
                     </div>
                   </div>

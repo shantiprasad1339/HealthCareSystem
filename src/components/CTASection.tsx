@@ -16,6 +16,8 @@ const CTASection = () => (
         </p>
         <motion.h2
           className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4"
+          whileHover={{ scale: 1.03 }}
+          transition={{ type: "spring", stiffness: 300 }}
         >
           Ready to Reclaim
           <br />
@@ -25,18 +27,24 @@ const CTASection = () => (
           Join thousands who have reversed lifestyle disorders and discovered the path to lasting vitality.
         </p>
         <div className="flex gap-4 justify-center flex-wrap">
-          <a
+          <motion.a
             href="#home"
-            className="px-8 py-4 rounded-full gradient-warm text-white font-heading font-semibold text-sm hover:shadow-xl hover:shadow-primary/40 transition-all hover:-translate-y-0.5"
+            whileHover={{ scale: 1.08, boxShadow: "0 0 35px hsl(28 95% 52% / 0.5)" }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 400, damping: 15 }}
+            className="px-8 py-4 rounded-full gradient-warm text-white font-heading font-semibold text-sm transition-all"
           >
             Join ĀnandBodh Community ✨
-          </a>
-          <a
+          </motion.a>
+          <motion.a
             href="#services"
-            className="px-8 py-4 rounded-full border-2 border-white/40 text-white font-heading font-medium text-sm hover:bg-white/10 hover:border-white/60 transition-all"
+            whileHover={{ scale: 1.08, backgroundColor: "rgba(255,255,255,0.15)" }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 400, damping: 15 }}
+            className="px-8 py-4 rounded-full border-2 border-white/40 text-white font-heading font-medium text-sm hover:border-white/60 transition-all"
           >
             Explore Programs
-          </a>
+          </motion.a>
         </div>
       </AnimatedSection>
     </div>

@@ -1,47 +1,86 @@
 import { motion } from "framer-motion";
 import heroBg from "@/assets/hero-bg.jpg";
 
+const letterVariants = {
+  hidden: { opacity: 0, y: 40, rotateX: -90 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    transition: { duration: 0.5, delay: 0.3 + i * 0.03, ease: "easeOut" as const },
+  }),
+};
+
+const AnimatedText = ({ text, className }: { text: string; className?: string }) => (
+  <span className={className}>
+    {text.split("").map((char, i) => (
+      <motion.span
+        key={i}
+        custom={i}
+        variants={letterVariants}
+        initial="hidden"
+        animate="visible"
+        className="inline-block"
+        style={{ display: char === " " ? "inline" : "inline-block" }}
+      >
+        {char === " " ? "\u00A0" : char}
+      </motion.span>
+    ))}
+  </span>
+);
+
 const HeroSection = () => {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       <div className="absolute inset-0">
-        <img src={heroBg} alt="Spiritual meditation with colorful energy aura" className="w-full h-full object-cover" width={1920} height={1080} />
+        <motion.img
+          src={heroBg}
+          alt="Spiritual meditation with colorful energy aura"
+          className="w-full h-full object-cover"
+          width={1920}
+          height={1080}
+          initial={{ scale: 1.15 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 8, ease: "easeOut" }}
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
       </div>
 
       <div className="relative container mx-auto px-6 py-32">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-primary font-heading font-semibold text-sm tracking-[0.3em] uppercase mb-4"
           >
             Rejuvenation • Vitality • Longevity
           </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-white mb-4"
-          >
-            Increase Your{" "}
-            <span className="text-gradient-warm">Healthspan</span>
+          <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-white mb-4">
+            <AnimatedText text="Increase Your " />
+            <motion.span
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.8, type: "spring", stiffness: 120 }}
+              className="text-gradient-warm inline-block"
+            >
+              Healthspan
+            </motion.span>
             <br />
-            With Your Lifespan
-          </motion.h1>
+            <AnimatedText text="With Your Lifespan" />
+          </h1>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
+            transition={{ duration: 0.7, delay: 1.2 }}
             className="mb-2"
           >
             <h2 className="font-display text-2xl md:text-3xl font-bold text-white">ĀnandBodh</h2>
@@ -51,7 +90,7 @@ const HeroSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
+            transition={{ duration: 0.7, delay: 1.4 }}
             className="mb-8"
           >
             <p className="text-white/90 font-heading font-semibold text-sm tracking-wide uppercase mb-1">
@@ -67,23 +106,29 @@ const HeroSection = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.7 }}
+            transition={{ duration: 0.7, delay: 1.7 }}
             className="flex gap-4 flex-wrap"
           >
-            <a
+            <motion.a
               href="#services"
-              className="px-8 py-3.5 rounded-full gradient-warm text-white font-heading font-semibold text-sm hover:shadow-xl hover:shadow-primary/30 transition-all hover:-translate-y-0.5"
+              whileHover={{ scale: 1.08, boxShadow: "0 0 30px hsl(28 95% 52% / 0.5)" }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+              className="px-8 py-3.5 rounded-full gradient-warm text-white font-heading font-semibold text-sm hover:shadow-xl transition-all"
             >
               Start Your Journey ✨
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="#programs"
-              className="px-8 py-3.5 rounded-full border-2 border-white/40 text-white font-heading font-medium text-sm hover:bg-white/10 hover:border-white/60 transition-all"
+              whileHover={{ scale: 1.08, backgroundColor: "rgba(255,255,255,0.15)", borderColor: "rgba(255,255,255,0.8)" }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+              className="px-8 py-3.5 rounded-full border-2 border-white/40 text-white font-heading font-medium text-sm transition-all"
             >
               Explore Programs
-            </a>
+            </motion.a>
           </motion.div>
         </motion.div>
       </div>
@@ -91,7 +136,7 @@ const HeroSection = () => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 1 }}
+        transition={{ delay: 2.2, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
         <motion.div
