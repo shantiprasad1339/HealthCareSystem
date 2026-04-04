@@ -1,0 +1,63 @@
+import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import AnimatedSection from "./AnimatedSection";
+
+const stats = [
+  { value: 10000, suffix: "+", label: "Happy Members", icon: "🧘" },
+  { value: 500, suffix: "+", label: "Wellness Programs", icon: "🌿" },
+  { value: 50, suffix: "+", label: "Expert Coaches", icon: "💫" },
+  { value: 98, suffix: "%", label: "Success Rate", icon: "❤️" },
+];
+
+const Counter = ({ target, suffix }: { target: number; suffix: string }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        setCount(target);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(start));
+      }
+    }, 16);
+    return () => clearInterval(timer);
+  }, [inView, target]);
+
+  return (
+    <span ref={ref} className="text-4xl md:text-5xl font-bold font-heading text-gradient-warm">
+      {count.toLocaleString()}{suffix}
+    </span>
+  );
+};
+
+const StatsSection = () => (
+  <section className="py-20 bg-background relative overflow-hidden">
+    <div className="absolute inset-0 opacity-5">
+      <div className="absolute top-10 left-10 w-72 h-72 rounded-full bg-primary blur-3xl" />
+      <div className="absolute bottom-10 right-10 w-72 h-72 rounded-full bg-secondary blur-3xl" />
+    </div>
+    <div className="container mx-auto px-6 relative">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {stats.map((s, i) => (
+          <AnimatedSection key={s.label} delay={i * 0.1} className="text-center">
+            <motion.div whileHover={{ scale: 1.05 }} className="p-6">
+              <div className="text-3xl mb-2">{s.icon}</div>
+              <Counter target={s.value} suffix={s.suffix} />
+              <p className="text-muted-foreground font-body text-sm mt-2">{s.label}</p>
+            </motion.div>
+          </AnimatedSection>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+export default StatsSection;

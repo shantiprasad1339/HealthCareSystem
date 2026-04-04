@@ -1,17 +1,18 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
+import { Star } from "lucide-react";
 
 const testimonials = [
   [
-    { name: "Alanur Meescher", role: "Founder", text: "Unique perspective, intuitive guidance. I feel more balanced and empowered since starting my yoga and mindfulness practice." },
-    { name: "Kavita Ocha", role: "Founder", text: "Transformative and powerful. Our practice has completely changed the way we approach wellness for our community and families." },
-    { name: "Gianikai Kalua", role: "Founder", text: "Incredible holistic approach with genuine care for every individual. The corporate programs transformed our team's wellbeing." },
+    { name: "Priya Sharma", role: "Lifestyle Reversal Member", text: "ĀnandBodh completely transformed my health. I reversed my pre-diabetes in just 3 months with their evidence-based protocols.", rating: 5 },
+    { name: "Rajesh Kumar", role: "Corporate Partner", text: "Our employees' productivity soared 40% after integrating ĀnandBodh's corporate wellness programs. Incredible results!", rating: 5 },
+    { name: "Dr. Anita Verma", role: "Ayurveda Practitioner", text: "The integration of ancient Ayurvedic wisdom with modern science at ĀnandBodh is truly unique and effective.", rating: 5 },
   ],
   [
-    { name: "Priya Sharma", role: "Client", text: "The Ayurveda sessions were life-changing. I found a deep connection to my health that I'd been missing for years." },
-    { name: "David Chen", role: "Corporate Partner", text: "Our employees' productivity and happiness soared after integrating AnandBodh's programs into our workplace wellness." },
-    { name: "Sarah Williams", role: "Yoga Student", text: "The personalized approach and genuine warmth of every session makes AnandBodh truly special and unique." },
+    { name: "Sarah Williams", role: "Yoga Student", text: "The Soleus Activation Series changed my life. My chronic back pain is gone and I feel 10 years younger!", rating: 5 },
+    { name: "David Chen", role: "Heart Health Member", text: "After following their heart health protocol, my cardiologist was amazed at my improved numbers. Evidence-based care works!", rating: 5 },
+    { name: "Kavita Mehra", role: "Sleep Health Member", text: "I went from insomnia to sleeping like a baby. Their holistic approach to sleep health is revolutionary.", rating: 5 },
   ],
 ];
 
@@ -19,10 +20,17 @@ const TestimonialsSection = () => {
   const [page, setPage] = useState(0);
 
   return (
-    <section id="testimonials" className="py-24 bg-secondary/50">
-      <div className="container mx-auto px-6">
+    <section id="testimonials" className="py-24 bg-background relative overflow-hidden">
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary blur-3xl" />
+      </div>
+
+      <div className="container mx-auto px-6 relative">
         <AnimatedSection className="text-center mb-16">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">Testimonials</h2>
+          <p className="text-primary font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-2">Success Stories</p>
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
+            What Our <span className="text-gradient-warm">Community</span> Says
+          </h2>
         </AnimatedSection>
 
         <div className="max-w-5xl mx-auto">
@@ -36,29 +44,38 @@ const TestimonialsSection = () => {
               className="grid grid-cols-1 md:grid-cols-3 gap-6"
             >
               {testimonials[page].map((t) => (
-                <div key={t.name} className="bg-background rounded-2xl p-6 shadow-sm">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-display text-sm font-bold text-primary">
+                <motion.div
+                  key={t.name}
+                  whileHover={{ y: -5 }}
+                  className="bg-card rounded-2xl p-6 shadow-sm border border-border hover:shadow-lg hover:shadow-primary/10 transition-all"
+                >
+                  <div className="flex gap-1 mb-3">
+                    {Array.from({ length: t.rating }).map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-muted-foreground font-body leading-relaxed mb-4">"{t.text}"</p>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full gradient-warm flex items-center justify-center font-heading text-sm font-bold text-white">
                       {t.name.charAt(0)}
                     </div>
                     <div>
-                      <p className="font-display text-sm font-semibold text-foreground">{t.name}</p>
-                      <p className="text-xs text-muted-foreground">{t.role}</p>
+                      <p className="font-heading text-sm font-semibold text-foreground">{t.name}</p>
+                      <p className="text-xs text-primary font-medium">{t.role}</p>
                     </div>
                   </div>
-                  <p className="text-sm text-muted-foreground font-body leading-relaxed">"{t.text}"</p>
-                </div>
+                </motion.div>
               ))}
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex justify-center gap-2 mt-8">
+          <div className="flex justify-center gap-3 mt-10">
             {testimonials.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setPage(i)}
-                className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                  i === page ? "bg-primary" : "bg-border"
+                className={`w-3 h-3 rounded-full transition-all ${
+                  i === page ? "gradient-warm scale-125" : "bg-border hover:bg-primary/30"
                 }`}
               />
             ))}
